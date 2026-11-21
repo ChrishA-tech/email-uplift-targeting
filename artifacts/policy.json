@@ -1,0 +1,176 @@
+{
+ "assumptions": {
+  "gross_margin_on_spend": 0.3,
+  "cost_per_email_usd": 0.1
+ },
+ "models": {
+  "mens": "class_transformation",
+  "womens": "s_learner"
+ },
+ "policy_value_test": {
+  "email_none": {
+   "profit_per_1000": 235.7,
+   "ci95": [
+    148.4,
+    339.4
+   ],
+   "vs_reference": -33.0,
+   "vs_reference_ci95": [
+    -188.8,
+    112.6
+   ],
+   "share_emailed": 0.0
+  },
+  "email_all_mens": {
+   "profit_per_1000": 268.7,
+   "ci95": [
+    158.1,
+    392.9
+   ],
+   "vs_reference": 0.0,
+   "vs_reference_ci95": [
+    0.0,
+    0.0
+   ],
+   "share_emailed": 1.0
+  },
+  "email_all_womens": {
+   "profit_per_1000": 174.3,
+   "ci95": [
+    94.3,
+    271.2
+   ],
+   "vs_reference": -94.4,
+   "vs_reference_ci95": [
+    -244.5,
+    54.5
+   ],
+   "share_emailed": 1.0
+  },
+  "rule_mens_buyers_get_mens": {
+   "profit_per_1000": 228.6,
+   "ci95": [
+    131.4,
+    341.1
+   ],
+   "vs_reference": -40.1,
+   "vs_reference_ci95": [
+    -144.2,
+    58.7
+   ],
+   "share_emailed": 1.0
+  },
+  "model_best_email_for_all": {
+   "profit_per_1000": 248.3,
+   "ci95": [
+    145.4,
+    377.5
+   ],
+   "vs_reference": -20.4,
+   "vs_reference_ci95": [
+    -103.3,
+    55.3
+   ],
+   "share_emailed": 1.0
+  },
+  "model_best_email_top_50pct": {
+   "profit_per_1000": 324.4,
+   "ci95": [
+    212.5,
+    459.6
+   ],
+   "vs_reference": 55.6,
+   "vs_reference_ci95": [
+    -59.5,
+    167.9
+   ],
+   "share_emailed": 0.5
+  }
+ },
+ "ate": [
+  {
+   "arm": "mens",
+   "outcome": "visit",
+   "treated_mean": 0.18276,
+   "control_mean": 0.10617,
+   "ate": 0.07659,
+   "ci_low": 0.06995,
+   "ci_high": 0.08323,
+   "boot_ci_low": 0.06988,
+   "boot_ci_high": 0.08293,
+   "relative_lift": 0.7214,
+   "p_value": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "arm": "mens",
+   "outcome": "conversion",
+   "treated_mean": 0.01253,
+   "control_mean": 0.00573,
+   "ate": 0.00681,
+   "ci_low": 0.005,
+   "ci_high": 0.00861,
+   "boot_ci_low": 0.00493,
+   "boot_ci_high": 0.00854,
+   "relative_lift": 1.18842,
+   "p_value": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "arm": "mens",
+   "outcome": "spend",
+   "treated_mean": 1.42262,
+   "control_mean": 0.65279,
+   "ate": 0.76983,
+   "ci_low": 0.48514,
+   "ci_high": 1.05451,
+   "boot_ci_low": 0.4965,
+   "boot_ci_high": 1.05915,
+   "relative_lift": 1.17929,
+   "p_value": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "arm": "womens",
+   "outcome": "visit",
+   "treated_mean": 0.1514,
+   "control_mean": 0.10617,
+   "ate": 0.04523,
+   "ci_low": 0.03889,
+   "ci_high": 0.05157,
+   "boot_ci_low": 0.03881,
+   "boot_ci_high": 0.05142,
+   "relative_lift": 0.42606,
+   "p_value": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "arm": "womens",
+   "outcome": "conversion",
+   "treated_mean": 0.00884,
+   "control_mean": 0.00573,
+   "ate": 0.00311,
+   "ci_low": 0.0015,
+   "ci_high": 0.00472,
+   "boot_ci_low": 0.00138,
+   "boot_ci_high": 0.0047,
+   "relative_lift": 0.54331,
+   "p_value": 0.00016,
+   "p_holm": 0.00031
+  },
+  {
+   "arm": "womens",
+   "outcome": "spend",
+   "treated_mean": 1.0772,
+   "control_mean": 0.65279,
+   "ate": 0.42441,
+   "ci_low": 0.16896,
+   "ci_high": 0.67986,
+   "boot_ci_low": 0.15675,
+   "boot_ci_high": 0.67854,
+   "relative_lift": 0.65015,
+   "p_value": 0.00113,
+   "p_holm": 0.00113
+  }
+ ]
+}

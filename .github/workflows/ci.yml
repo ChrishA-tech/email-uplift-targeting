@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -e ".[dev]"
+      - name: Download the data and check its checksum
+        id: data
+        continue-on-error: true
+        run: bash scripts/get_data.sh
+      - name: Full pipeline on the real data
+        if: steps.data.outcome == 'success'
+        run: python -m eut.run --boot 300
+      - run: pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f deploy/Dockerfile -t eut .
+      - run: |
+          docker run -d -p 8080:8080 --name eut eut && sleep 8
+          curl -fsS localhost:8080/health
